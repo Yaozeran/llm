@@ -1,0 +1,8 @@
+torch
+datasets
+transformers
+numpy
+requests
+huggingface_hub
+peft
+tiktoken

@@ -1,0 +1,32 @@
+# Local settings and credentials
+.DS_Store
+/.vscode/
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build output
+build/
+/cc/build-*/
+
+# Downloaded datasets, model weights, and adapters
+/python/data/
+/python/llama-*/
+/python/tinyllama-*/
+*.pt
+*.pth
+*.safetensors
+
+# External reference repositories
+/libs/refs/

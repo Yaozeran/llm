@@ -1,0 +1,37 @@
+Tensor
+
+matmul()	Linear layers and attention
+reshape()	Splitting and merging attention heads
+transpose()	Computing attention scores
+permute()	Rearranging dimensions
+contiguous()	Memory layout conversion
+broadcast()	Bias addition and element-wise operations
+softmax()	Attention probability distribution
+mean()	Layer normalization
+variance()	Layer normalization
+gelu()	FFN activation
+add()	Residual connections
+slice()	Tensor views and KV cache
+embedding()	Token embedding lookup
+
+
+GPT-2 model	Embedding dimension	Attention heads	Dimension per head
+Small	      768	                12	            64
+Medium	    1024	              16	            64
+Large	      1280	              20	            64
+XL	        1600	              25	            64
+
+Component	                Formula	                  Parameters
+Token embedding	          \(50257\times768\)	      38,597,376
+Position embedding	      \(1024\times768\)	        786,432
+Attention (12 blocks)	    \(12\times4\times768^2\)	28,311,552
+MLP (12 blocks)	          \(12\times8\times768^2\)	56,623,104
+Biases and normalization	—                       	121,344
+LM head	Shared with embedding	                      0
+Total		                                            124,439,808
+
+Model	          Blocks	Heads	n_embd	Parameters	FP32 weight size
+GPT-2	          12	    12	  768	    124M	      496 MB
+GPT-2 Medium	  24	    16	  1024	  350M	      1.40 GB
+GPT-2 Large	    36	    20	  1280	  774M	      3.10 GB
+GPT-2 XL	      48	    25	  1600	  1.558B	    6.23 GB
